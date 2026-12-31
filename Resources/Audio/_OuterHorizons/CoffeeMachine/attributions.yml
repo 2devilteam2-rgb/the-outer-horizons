@@ -1,0 +1,4 @@
+- files: ["coffeewarm.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Ported from AshFall SS14 (https://github.com/ashfall-ss14/AshFall-Prototype/pull/11), originally from Adventure Time SS14. ADT ships unspecified assets as CC-BY-SA-3.0."
+  source: "https://github.com/AdventureTimeSS14/space_station_ADT/blob/master/Resources/Audio/ADT/Ambience/Objects/coffeewarm.ogg"

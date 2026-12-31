@@ -1,0 +1,20 @@
+# Board exists so the coffee machine can deconstruct/reconstruct.
+# It must not be printable or craftable: no lathe recipe, pack, research, or construction recipe.
+
+- type: entity
+  id: OH14_CoffeeMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: кофемашина (машинная плата)
+  description: Машинная плата кофемашины.
+  categories: [ ForkFiltered ]
+  components:
+    - type: Sprite
+      state: service
+    - type: MachineBoard
+      prototype: OH14_CoffeeMachineEmpty
+      stackRequirements:
+        Plastic: 5
+      tagRequirements:
+          GlassBeaker:
+            amount: 1
+            defaultPrototype: Beaker

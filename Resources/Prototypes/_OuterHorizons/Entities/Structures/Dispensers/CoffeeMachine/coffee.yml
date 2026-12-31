@@ -1,0 +1,112 @@
+# Coffee machines ported from AshFall SS14 / ADT into the Outer Horizons namespace.
+# Circuit boards are intentionally unobtainable via lathe, research, or crafting.
+
+- type: entity
+  parent: [ReagentDispenserBase, BaseMachinePowered]
+  id: OH14_CoffeeMachineEmpty
+  name: кофемашина
+  description: Кофемашинка для кофе-брейка... Что? Хочешь брейк?
+  suffix: Empty, Common
+  categories: [ ForkFiltered ]
+  components:
+  - type: SpamEmitSoundRequirePower
+  - type: SpamEmitSound
+    minInterval: 90
+    maxInterval: 240
+    sound:
+      path: /Audio/_OuterHorizons/CoffeeMachine/coffeewarm.ogg
+      params:
+        volume: -8
+        maxDistance: 10
+        variation: 0.05
+  - type: Rotatable
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/CoffeeMachine/coffeemachine.rsi
+    drawdepth: SmallObjects
+    state: common
+    noRot: true
+  - type: Storage
+    openOnActivate: false
+    whitelist:
+      tags:
+      - DrinkBottle
+      - ChemDispensable
+  - type: Transform
+    noRot: false
+  - type: GuideHelp
+    guides:
+    - Drinks
+  - type: Machine
+    board: OH14_CoffeeMachineCircuitboard
+
+- type: entity
+  parent: OH14_CoffeeMachineEmpty
+  id: OH14_CoffeeMachine
+  suffix: Filled, Common
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: DrinkCoffeeJug
+        - id: DrinkCreamCartonXL
+
+- type: entity
+  parent: OH14_CoffeeMachine
+  id: OH14_CoffeeMachineSec
+  name: кофемашина
+  description: Кофемашинка для кофе-брейка... Что? Хочешь брейк?
+  suffix: Filled, Security
+  components:
+  - type: Sprite
+    state: security
+
+- type: entity
+  parent: OH14_CoffeeMachine
+  id: OH14_CoffeeMachineRND
+  name: кофемашина
+  description: Кофемашинка для кофе-брейка... Что? Хочешь брейк?
+  suffix: Filled, Research
+  components:
+  - type: Sprite
+    state: science
+
+- type: entity
+  parent: OH14_CoffeeMachine
+  id: OH14_CoffeeMachineMed
+  name: кофемашина
+  description: Кофемашинка для кофе-брейка... Что? Хочешь брейк?
+  suffix: Filled, Medicine
+  components:
+  - type: Sprite
+    state: medicine
+
+- type: entity
+  parent: OH14_CoffeeMachine
+  id: OH14_CoffeeMachineBotanic
+  name: кофемашина
+  description: Кофемашинка для кофе-брейка... Что? Хочешь брейк?
+  suffix: Filled, Hydroponic
+  components:
+  - type: Sprite
+    state: hydroponics
+
+- type: entity
+  parent: OH14_CoffeeMachine
+  id: OH14_CoffeeMachineEngineer
+  name: кофемашина
+  description: Кофемашинка для кофе-брейка... Что? Хочешь брейк?
+  suffix: Filled, Engineer
+  components:
+  - type: Sprite
+    state: engineer
+
+- type: entity
+  parent: OH14_CoffeeMachine
+  id: OH14_CoffeeMachineCargo
+  name: кофемашина
+  description: Кофемашинка для кофе-брейка... Что? Хочешь брейк?
+  suffix: Filled, Cargo
+  components:
+  - type: Sprite
+    state: cargo
